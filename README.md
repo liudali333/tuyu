@@ -1,5 +1,7 @@
 # 图语 Tuyu
 
+[在线访问图语](https://liudali333.github.io/tuyu/)
+
 中文提示词图库，使用原生 HTML、CSS 和 JavaScript。无需构建、数据库或第三方服务。
 
 ![图语桌面预览](preview.png)
@@ -10,7 +12,7 @@
 
 ## 添加作品
 
-仓库提供 12 幅程序绘制的矢量示例。替换 collection.js 的内容即可接入自己的图片和中文提示词。请使用有权发布的内容。
+仓库提供 12 幅原创 SVG 示例，保存在 art 目录。替换 collection.js 的内容即可接入自己的图片和中文提示词。请使用有权发布的内容。
 
 ```js
 window.collection = [{
@@ -29,3 +31,4 @@ window.collection = [{
 ## 许可
 
 MIT。许可适用于本仓库代码及随附示例，另行导入的图库遵循其各自许可。
+

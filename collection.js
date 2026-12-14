@@ -1,32 +1,110 @@
-/* 可直接替换为自己的作品数组，字段见 README。 */
 window.collection = [
-  ['暮色','ffbd88','e66257','292448'], ['薄荷','ecffbd','55b89f','09393c'],
-  ['蓝调','effaff','6599ff','15285a'], ['琥珀','fff8df','f4aa24','793222'],
-  ['葡萄','fff6d0','ab8bd4','2b1f54'], ['春分','ffebae','9daf54','223a35'],
-  ['烟霞','ffe3dc','fa8b98','682c54'], ['霜降','fffcef','aac8cb','284459'],
-  ['流萤','e5ff57','609785','141c32'], ['朱砂','ffe2c7','df4737','43181a'],
-  ['深海','9ffaff','227a93','040e2c'], ['月光','fff8cd','9592cc','302e42']
-].map(([title, light, mid, dark], index) => {
-  const width = 600, height = [820,630,930,710,760][index % 5];
-  const landscape = index % 3 !== 1;
-  const x = 160 + (index * 127) % 300;
-  const y = height * .36;
-  let art = '<rect width="100%" height="100%" fill="#' + mid + '"/>';
-  if (landscape) {
-    art += `<circle cx="${x}" cy="${y}" r="84" fill="#${light}"/>`;
-    for (let i=0; i<8; i++) {
-      const h = height * (.46 + i*.07);
-      const bend = Math.sin(index+i)*145;
-      art += `<path d="M0 ${h} q150 ${bend} 300 0 t300 0 V${height} H0Z" fill="#${dark}" opacity=".34"/>`;
-    }
-  } else {
-    for (let i=0; i<36; i++) {
-      art += `<ellipse cx="300" cy="${height/2}" rx="245" ry="${60+i*2}" fill="none" stroke="#${i<18?light:dark}" stroke-width="3" transform="rotate(${i*5+index*11} 300 ${height/2})"/>`;
-    }
+  {
+    "id": "1",
+    "title": "暮色",
+    "width": 600,
+    "height": 820,
+    "category": "山色",
+    "image": "art/1.svg",
+    "prompt": "暮色主题的极简丝网印刷画，圆日悬于远山之上，八层剪影由浅入深，山脊如潮水起伏。主色 #e66257，亮部 #ffbd88，暗部 #292448。四周留白，无文字。"
+  },
+  {
+    "id": "2",
+    "title": "薄荷",
+    "width": 600,
+    "height": 630,
+    "category": "几何",
+    "image": "art/2.svg",
+    "prompt": "薄荷主题的极简丝网印刷画，三十六道椭圆细线绕中心旋转，交叠成一枚轻盈的花环。主色 #55b89f，亮部 #ecffbd，暗部 #09393c。四周留白，无文字。"
+  },
+  {
+    "id": "3",
+    "title": "蓝调",
+    "width": 600,
+    "height": 930,
+    "category": "山色",
+    "image": "art/3.svg",
+    "prompt": "蓝调主题的极简丝网印刷画，圆日悬于远山之上，八层剪影由浅入深，山脊如潮水起伏。主色 #6599ff，亮部 #effaff，暗部 #15285a。四周留白，无文字。"
+  },
+  {
+    "id": "4",
+    "title": "琥珀",
+    "width": 600,
+    "height": 710,
+    "category": "山色",
+    "image": "art/4.svg",
+    "prompt": "琥珀主题的极简丝网印刷画，圆日悬于远山之上，八层剪影由浅入深，山脊如潮水起伏。主色 #f4aa24，亮部 #fff8df，暗部 #793222。四周留白，无文字。"
+  },
+  {
+    "id": "5",
+    "title": "葡萄",
+    "width": 600,
+    "height": 760,
+    "category": "几何",
+    "image": "art/5.svg",
+    "prompt": "葡萄主题的极简丝网印刷画，三十六道椭圆细线绕中心旋转，交叠成一枚轻盈的花环。主色 #ab8bd4，亮部 #fff6d0，暗部 #2b1f54。四周留白，无文字。"
+  },
+  {
+    "id": "6",
+    "title": "春分",
+    "width": 600,
+    "height": 820,
+    "category": "山色",
+    "image": "art/6.svg",
+    "prompt": "春分主题的极简丝网印刷画，圆日悬于远山之上，八层剪影由浅入深，山脊如潮水起伏。主色 #9daf54，亮部 #ffebae，暗部 #223a35。四周留白，无文字。"
+  },
+  {
+    "id": "7",
+    "title": "烟霞",
+    "width": 600,
+    "height": 630,
+    "category": "山色",
+    "image": "art/7.svg",
+    "prompt": "烟霞主题的极简丝网印刷画，圆日悬于远山之上，八层剪影由浅入深，山脊如潮水起伏。主色 #fa8b98，亮部 #ffe3dc，暗部 #682c54。四周留白，无文字。"
+  },
+  {
+    "id": "8",
+    "title": "霜降",
+    "width": 600,
+    "height": 930,
+    "category": "几何",
+    "image": "art/8.svg",
+    "prompt": "霜降主题的极简丝网印刷画，三十六道椭圆细线绕中心旋转，交叠成一枚轻盈的花环。主色 #aac8cb，亮部 #fffcef，暗部 #284459。四周留白，无文字。"
+  },
+  {
+    "id": "9",
+    "title": "流萤",
+    "width": 600,
+    "height": 710,
+    "category": "山色",
+    "image": "art/9.svg",
+    "prompt": "流萤主题的极简丝网印刷画，圆日悬于远山之上，八层剪影由浅入深，山脊如潮水起伏。主色 #609785，亮部 #e5ff57，暗部 #141c32。四周留白，无文字。"
+  },
+  {
+    "id": "10",
+    "title": "朱砂",
+    "width": 600,
+    "height": 760,
+    "category": "山色",
+    "image": "art/10.svg",
+    "prompt": "朱砂主题的极简丝网印刷画，圆日悬于远山之上，八层剪影由浅入深，山脊如潮水起伏。主色 #df4737，亮部 #ffe2c7，暗部 #43181a。四周留白，无文字。"
+  },
+  {
+    "id": "11",
+    "title": "深海",
+    "width": 600,
+    "height": 820,
+    "category": "几何",
+    "image": "art/11.svg",
+    "prompt": "深海主题的极简丝网印刷画，三十六道椭圆细线绕中心旋转，交叠成一枚轻盈的花环。主色 #227a93，亮部 #9ffaff，暗部 #040e2c。四周留白，无文字。"
+  },
+  {
+    "id": "12",
+    "title": "月光",
+    "width": 600,
+    "height": 630,
+    "category": "山色",
+    "image": "art/12.svg",
+    "prompt": "月光主题的极简丝网印刷画，圆日悬于远山之上，八层剪影由浅入深，山脊如潮水起伏。主色 #9592cc，亮部 #fff8cd，暗部 #302e42。四周留白，无文字。"
   }
-  const svg = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ${width} ${height}">${art}</svg>`;
-  return {id:String(index+1), title, width, height, category:landscape?'山色':'几何',
-    image:'data:image/svg+xml,'+encodeURIComponent(svg),
-    prompt:title+'主题的极简丝网印刷画，'+(landscape?'圆日悬于远山之上，八层剪影由浅入深，山脊如潮水起伏。':'三十六道椭圆细线绕中心旋转，交叠成一枚轻盈的花环。')+
-      `主色 #${mid}，亮部 #${light}，暗部 #${dark}。四周留白，无文字。`};
-});
+];
