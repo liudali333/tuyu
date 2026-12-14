@@ -1,0 +1,23 @@
+<!doctype html>
+<html lang="zh-CN">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>图语 · 提示词图库</title>
+<link rel="icon" href="tuyu.svg">
+<link rel="stylesheet" href="site.css">
+<header><img src="tuyu.svg" width="46" alt=""><h1>图语</h1><small>AI 提示词图库</small><span id="total"></span></header>
+<nav aria-label="作品分类"></nav>
+<main></main>
+<div id="end"></div>
+<dialog aria-labelledby="title">
+  <img id="preview" alt="">
+  <section>
+    <div><button id="prev">上一张</button><button id="next">下一张</button><button id="close">关闭</button></div>
+    <h2 id="title"></h2>
+    <button id="copy" aria-live="polite">复制提示词</button>
+    <details open><summary>提示词</summary><p></p></details>
+  </section>
+</dialog>
+<script src="collection.js"></script>
+<script src="site.js"></script>
+</html>

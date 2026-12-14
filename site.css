@@ -1,0 +1,30 @@
+:root{color-scheme:dark;--accent:#c0ec83;background:#111110;color:#f6f7f2;font:15px system-ui}
+body{margin:0 clamp(16px,3.5vw,72px)}
+header,nav,section div{display:flex;align-items:center;gap:16px}
+header{padding:34px 0 24px;border-bottom:1px solid #ffffff24}
+h1{margin:0;font-size:38px;letter-spacing:2px}
+small{border-left:1px solid #555;padding-left:16px;color:#aaa}
+#total,#close{margin-left:auto}
+#total{color:var(--accent);font-size:13px}
+nav{position:sticky;top:0;z-index:1;overflow:auto;background:#111110ef;gap:24px;margin-bottom:14px}
+button,summary{font:inherit;color:#bbb;cursor:pointer;border:none;background:none;padding:13px 0;white-space:nowrap}
+button:hover,summary:hover,[aria-pressed=true]{color:var(--accent)}
+nav button{border-bottom:2px solid transparent;font-size:14px}
+[aria-pressed=true]{border-color:currentColor}
+main{display:flex;gap:clamp(9px,1vw,18px);align-items:start}
+article{flex:1;min-width:0}
+a{display:block;overflow:hidden;border-radius:12px;margin-bottom:clamp(9px,1vw,18px);background:#242523;position:relative}
+a img{display:block;width:100%;height:auto;transition:transform .45s}
+a:after{content:attr(aria-label);position:absolute;inset:auto 0 0;padding:40px 16px 14px;background:linear-gradient(transparent,#000b);color:white;opacity:0;transition:opacity .25s}
+a:hover:after,a:focus-visible:after{opacity:1}
+a:hover img{transform:scale(1.045)}
+dialog{padding:0;background:#1c1c1b;border:0;border-radius:18px;width:min(94vw,1080px);max-height:90dvh}
+dialog[open]{display:grid;grid-template-columns:3fr 2fr}
+dialog::backdrop{background:#000c}
+body:has(dialog[open]){overflow:hidden}
+#preview{width:100%;height:100%;max-height:86dvh;object-fit:contain;background:#101010}
+section{padding:20px 28px;max-height:78dvh;overflow:auto;min-width:0}
+#copy{width:100%;background:var(--accent);border-radius:9px;color:#151911;margin-bottom:16px}
+p{white-space:pre-wrap;line-height:1.9;overflow-wrap:anywhere;margin-top:0}
+@media(max-width:680px){small{display:none}dialog[open]{display:block}#preview{max-height:45dvh}section{max-height:none;padding:12px 18px}h1{font-size:30px}}
+@media(prefers-reduced-motion:reduce){a img{transition:none}}
