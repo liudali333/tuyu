@@ -1,6 +1,37 @@
 const $ = selector => document.querySelector(selector);
 const main = $('main'), dialog = $('dialog');
-const all = window.collection;
+const names = {Portrait:'人像', Anime:'动漫', Art:'插画', Poster:'海报', Product:'产品',
+  Design:'平面设计', Scene:'风景建筑', Food:'美食', Animal:'动物', Creative:'创意'};
+async function readJSON(url) {
+  const response = await fetch(url);
+  if (!response.ok) throw new Error(String(response.status));
+  return response.json();
+}
+$('#total').textContent = '正在加载图库…';
+async function collection() {
+  const rows = await readJSON('library/index.json');
+  return rows.map(([id,title,tag,width,height],i) => {
+    const folder = 'library/' + String(Math.floor(i/200)).padStart(3,'0');
+    return {id,title,width,height,category:names[tag],image:folder+'/'+id+'.webp',folder};
+  });
+}
+const all = await collection().catch(error => {
+  $('#total').textContent = '图库加载失败，请刷新';
+  throw error;
+});
+const cache = new Map();
+async function promptFor(item) {
+  if (!item.folder) return item.prompt;
+  const key = item.folder;
+  if (!cache.has(key)) {
+    if (cache.size >= 12) cache.delete(cache.keys().next().value);
+    cache.set(key, readJSON(key+'/text.json').catch(error => {
+      cache.delete(key);
+      throw error;
+    }));
+  }
+  return (await cache.get(key))[item.id];
+}
 const categories = ['全部', ...new Set(all.map(item => item.category))];
 const motion = matchMedia('(prefers-reduced-motion: no-preference)');
 let list = all, offset = 0, columns = [], heights = [], selected = 0;
@@ -87,8 +118,15 @@ function openItem() {
   $('#preview').src = item.full || item.image;
   $('#preview').alt = $('#title').textContent = item.title;
   $('details').open = true;
-  $('p').textContent = item.prompt || '暂无中文提示词';
-  $('#copy').hidden = !item.prompt;
+  $('p').textContent = '正在加载提示词…';
+  $('#copy').hidden = true;
+  promptFor(item).then(text => {
+    if (list[selected] !== item) return;
+    $('p').textContent = text || '暂无中文提示词';
+    $('#copy').hidden = !text;
+  }).catch(() => {
+    if (list[selected] === item) $('p').textContent = '加载失败，请重新打开作品';
+  });
   $('#copy').textContent = '复制提示词';
   if (!dialog.open) dialog.showModal();
   dialog.scrollTop = $('section').scrollTop = 0;
@@ -108,7 +146,7 @@ dialog.onkeydown = event => {
 };
 $('#copy').onclick = async () => {
   try {
-    await navigator.clipboard.writeText(list[selected].prompt);
+    await navigator.clipboard.writeText($('p').textContent);
     $('#copy').textContent = '已复制';
   } catch {
     $('details').open = true;
