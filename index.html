@@ -4,19 +4,30 @@
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>图语 · 提示词图库</title>
 <link rel="icon" href="tuyu.svg">
-<link rel="stylesheet" href="site.css">
+<link rel="stylesheet" href="site.css?v=3">
 <header><img src="tuyu.svg" width="46" alt=""><h1>图语</h1><small>AI 提示词图库</small><span id="total"></span></header>
 <nav aria-label="作品分类"></nav>
 <main></main>
 <div id="end"></div>
 <dialog aria-labelledby="title">
-  <img id="preview" alt="">
+  <div id="stage"><img id="preview" alt=""></div>
   <section>
-    <div><button id="prev">上一张</button><button id="next">下一张</button><button id="close">关闭</button></div>
-    <h2 id="title"></h2>
-    <button id="copy" aria-live="polite">复制提示词</button>
-    <details open><summary>提示词</summary><p></p></details>
+    <div class="controls">
+      <span>作品详情</span>
+      <button id="prev" aria-label="上一张"><svg viewBox="0 0 24 24"><path d="m15 5-7 7 7 7"/></svg></button>
+      <button id="next" aria-label="下一张"><svg viewBox="0 0 24 24"><path d="m9 5 7 7-7 7"/></svg></button>
+      <button id="close" aria-label="关闭" autofocus><svg viewBox="0 0 24 24"><path d="m5 5 14 14M5 19 19 5"/></svg></button>
+    </div>
+    <h2 id="title" hidden></h2>
+    <canvas id="number" role="img"></canvas>
+    <div class="ticks"></div>
+    <dl>
+      <div id="model-row"><dt>模型</dt><dd id="model"></dd></div>
+      <div><dt>尺寸</dt><dd id="size"></dd></div>
+    </dl>
+    <button id="copy" aria-live="polite"><span>复制提示词</span><svg viewBox="0 0 24 24"><rect x="9" y="9" width="11" height="11" rx="2"/><path d="M6 15H4V4h11v2"/></svg></button>
+    <details open><summary></summary><p></p></details>
   </section>
 </dialog>
-<script type="module" src="site.js?v=2"></script>
+<script type="module" src="site.js?v=3"></script>
 </html>

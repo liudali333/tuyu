@@ -9,10 +9,10 @@ async function readJSON(url) {
 }
 $('#total').textContent = '正在加载图库…';
 async function collection() {
-  const rows = await readJSON('library/index.json');
+  const [rows, metadata] = await Promise.all([readJSON('library/index.json'),readJSON('library/details.json')]);
   return rows.map(([id,title,tag,width,height],i) => {
     const folder = 'library/' + String(Math.floor(i/200)).padStart(3,'0');
-    return {id,title,width,height,category:names[tag],image:folder+'/'+id+'.webp',folder};
+    return {id,title,width,height,number:i+1,meta:metadata[i],category:names[tag],image:folder+'/'+id+'.webp',folder};
   });
 }
 const all = await collection().catch(error => {
@@ -107,6 +107,7 @@ addEventListener('resize', () => {
   }
 });
 
+let rawText = '';
 function openItem() {
   const index = list.findIndex(item => '#' + encodeURIComponent(item.id) === location.hash);
   if (index === -1) {
@@ -115,19 +116,25 @@ function openItem() {
   }
   selected = index;
   const item = list[index];
+  dimensions(item);
+  rawText = '';
+  $('summary').hidden = false;
   $('#preview').src = item.full || item.image;
+  if (motion.matches) $('#preview').animate([{opacity:.3, transform:'scale(.985)'},{opacity:1,transform:'none'}],{duration:320});
   $('#preview').alt = $('#title').textContent = item.title;
   $('details').open = true;
+  labelSummary();
   $('p').textContent = '正在加载提示词…';
   $('#copy').hidden = true;
   promptFor(item).then(text => {
     if (list[selected] !== item) return;
-    $('p').textContent = text || '暂无中文提示词';
+    rawText = text || '';
+    renderText(rawText);
     $('#copy').hidden = !text;
   }).catch(() => {
     if (list[selected] === item) $('p').textContent = '加载失败，请重新打开作品';
   });
-  $('#copy').textContent = '复制提示词';
+  $('#copy span').textContent = '复制提示词';
   if (!dialog.open) dialog.showModal();
   dialog.scrollTop = $('section').scrollTop = 0;
 }
@@ -146,13 +153,76 @@ dialog.onkeydown = event => {
 };
 $('#copy').onclick = async () => {
   try {
-    await navigator.clipboard.writeText($('p').textContent);
-    $('#copy').textContent = '已复制';
+    await navigator.clipboard.writeText(rawText);
+    $('#copy span').textContent = '已复制';
   } catch {
     $('details').open = true;
+    $('p').textContent = rawText;
     getSelection().selectAllChildren($('p'));
-    $('#copy').textContent = '已选中，请手动复制';
+    $('#copy span').textContent = '已选中，请手动复制';
   }
 };
+const numericRows = [
+  [14,17,17,17,17,17,14], [4,12,4,4,4,4,14],
+  [14,17,1,2,4,8,31], [30,1,1,14,1,1,30],
+  [2,6,10,18,31,2,2], [31,16,30,1,1,17,14],
+  [6,8,16,30,17,17,14], [31,1,2,4,8,8,8],
+  [14,17,17,14,17,17,14], [14,17,17,15,1,2,12]
+];
+function drawNumber(value) {
+  const canvas = $('#number');
+  const digits = String(value).padStart(3,'0');
+  canvas.width = (digits.length*42 - 7)*2;
+  canvas.height = 98;
+  canvas.style.width = canvas.width/2+'px';
+  canvas.setAttribute('aria-label','作品编号 '+digits);
+  const pen = canvas.getContext('2d');
+  [...digits].forEach((digit,i) => {
+    numericRows[digit].forEach((mask,row) => {
+      for (let column=0;column<5;column++) {
+        pen.fillStyle = mask & (16 >> column) ? '#ececea' : '#1f1f1e';
+        for(let y=0;y<3;y++) for(let x=0;x<3;x++) {
+          pen.fillRect(i*84+column*14+x*4.67,row*14+y*4.67,3.7,3.7);
+        }
+      }
+    });
+  });
+}
+
+function dimensions(item) {
+  const [model,w,h] = item.meta || ['',item.width,item.height];
+  $('#model-row').hidden = !model;
+  $('#model').textContent = model;
+  const ratios = [[9,16],[2,3],[3,4],[1,1],[4,3],[3,2],[16,9]];
+  const distance = ([x,y]) => Math.abs(y/x-h/w);
+  const best = ratios.sort((a,b) => distance(a)-distance(b))[0];
+  $('#size').textContent = best.join(':')+' · '+w+' × '+h;
+  $('#preview').style.setProperty('--aspect',w/h);
+  drawNumber(item.number);
+}
+function labelSummary() {
+  $('summary').textContent = $('details').open ? '收起提示词' : '显示提示词';
+}
+$('details').ontoggle = labelSummary;
+$('#stage').onclick = event => {
+  if (event.target === $('#stage')) dialog.close();
+};
+function renderText(text) {
+  const output = $('p');
+  output.replaceChildren();
+  for (const paragraph of (text || '暂无中文提示词').split(/\n{2,}/)) {
+    const block = document.createElement('span');
+    const heading = /^([^：\n]{1,6})：/.exec(paragraph);
+    if (heading) {
+      const label = document.createElement('strong');
+      label.textContent = heading[1];
+      block.append(label);
+    }
+    block.append(paragraph.slice(heading?.[0].length || 0));
+    output.append(block);
+  }
+  $('summary').hidden = !text;
+}
+
 addEventListener('hashchange', openItem);
 openItem();
